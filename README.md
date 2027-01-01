@@ -33,10 +33,10 @@ GITHUB_TOKEN=ghp_xxx python3 gen_piko_source.py source.json
 1. 新建一个公开仓库（例如 `piko-source`），放入本目录的全部文件；
 2. 推到 `main` 分支；
 3. 仓库 **Settings → Pages**，Source 选 `Deploy from a branch`，分支选 `main`、目录选 `/docs`；
-4. 等一两分钟，源地址就是：
+4. 源地址（已部署好）：
 
    ```
-   https://<你的用户名>.github.io/piko-source/source.json
+   https://sxliang1982.github.io/piko-source/source.json
    ```
 
 5. 在 BariStore 里添加这个地址，刷新即可看到 Piko。
