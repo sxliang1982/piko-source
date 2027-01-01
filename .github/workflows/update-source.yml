@@ -1,0 +1,40 @@
+name: 同步 Piko 源
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 每天 03:00 UTC（北京 11:00）检查一次
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: 生成 source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p docs
+          python3 gen_piko_source.py docs/source.json
+
+      - name: 提交变更
+        run: |
+          if [[ -n "$(git status --porcelain docs/source.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/source.json
+            git commit -m "chore: 更新 source.json"
+            git push
+          else
+            echo "source.json 无变化"
+          fi
