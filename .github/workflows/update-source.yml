@@ -20,21 +20,28 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: 生成 source.json
+      - name: 生成原版与国内镜像版 source.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p docs
           python3 gen_piko_source.py docs/source.json
+          python3 gen_piko_source.py docs/source-cn.json \
+            --mirror https://gh-proxy.com/ \
+            --images https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs
 
       - name: 提交变更
         run: |
-          if [[ -n "$(git status --porcelain docs/source.json)" ]]; then
+          if [[ -n "$(git status --porcelain docs)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/source.json
+            git add docs
             git commit -m "chore: 更新 source.json"
             git push
+            echo "已推送，刷新 jsDelivr 缓存"
+            for f in docs/source.json docs/source-cn.json; do
+              curl -sS "https://purge.jsdelivr.net/gh/sxliang1982/piko-source@main/$f" || true
+            done
           else
             echo "source.json 无变化"
           fi
