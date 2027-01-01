@@ -1,0 +1,59 @@
+{
+  "name": "Piko 源（国内直链·临时装机用）",
+  "identifier": "dev.piko.altstore.source.fast",
+  "subtitle": "安装包走字节 CDN，国内直下，装完即可移除本源",
+  "description": "用于一次性快速安装：installer 直接走国内 CDN（实测下行可达数十 MB/s），不经过 GitHub 与公共加速代理。装好后建议删除本源，日常更新改用 source-cn.json。",
+  "iconURL": "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/icon.png",
+  "headerURL": "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/banner.jpg",
+  "website": "https://github.com/NihilDigit/piko",
+  "tintColor": "#4F7CFF",
+  "featuredApps": [
+    "dev.piko.pikpak.ios"
+  ],
+  "apps": [
+    {
+      "name": "Piko",
+      "bundleIdentifier": "dev.piko.pikpak.ios",
+      "developerName": "NihilDigit",
+      "subtitle": "PikPak 第三方客户端",
+      "localizedDescription": "优雅、易用、高性能的 PikPak 客户端。支持在线播放、字幕检索与校准、离线下载、多账号与全端同步。\n\n本条目中的安装包均为作者 GitHub Actions 从源码公开构建的未签名 .ipa（iOS 15+），安装时由 SideStore / BariStore 自行签名。",
+      "iconURL": "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/icon.png",
+      "tintColor": "#4F7CFF",
+      "category": "utilities",
+      "screenshots": [
+        "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/screenshots/hero.jpg",
+        "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/screenshots/feed.jpg",
+        "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/screenshots/links.jpg",
+        "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/screenshots/tools.jpg",
+        "https://fastly.jsdelivr.net/gh/NihilDigit/piko@main/docs/screenshots/customize.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.8.0",
+          "date": "2026-12-21T18:39:59Z",
+          "localizedDescription": "Piko 1.8.0（arm64，iOS 15+）——安装包托管在国内 CDN，下载较快。注意：此直链为临时地址，失效后用 source-cn.json 源更新。",
+          "downloadURL": "https://aka.doubaocdn.com/s/eZNPY24y69",
+          "size": 76612813,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "用于把下载或截图保存到相册。",
+          "NSLocalNetworkUsageDescription": "用于局域网内播放与设备发现。"
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "临时装机源",
+      "identifier": "fast-180",
+      "caption": "Piko 1.8.0 · 国内直链",
+      "date": "2026-12-21T18:39:59Z",
+      "tintColor": "#4F7CFF",
+      "notify": false
+    }
+  ]
+}
